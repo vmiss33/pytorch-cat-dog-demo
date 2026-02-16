@@ -131,12 +131,14 @@ UI flow:
 2. Or click `Generate Cat/Dog Image (OpenAI)`.
 3. Click `Classify Generated Image` to run PyTorch inference.
 
-## 7. Demo Checklist for GitHub
+## 7. Demo
 
-Before pushing:
-1. Save a screenshot of upload prediction.
-2. Save a screenshot of generated-image prediction.
-3. Keep `outputs/training_curves.png` and `outputs/confusion_matrix.png` for README results.
+I have no cats or dogs, which is why I added the functionality to generate an image via the OpenAI API.
+
+![Cat demo](demo/cat-demo.png)
+
+![Dog demo](demo/dog-demo.png)
+
 
 ## 8. Notes
 
