@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cat vs Dog Demo</title>
+    <link rel="stylesheet" href="/static/style.css?v=3" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Cat vs Dog Classifier</h1>
+        <p class="subtitle">Upload a dog or cat image (or generate one with OpenAI), then classify it with a PyTorch model trained on the Microsoft Kaggle Cats and Dogs Dataset.</p>
+
+        <form action="/predict" method="post" enctype="multipart/form-data">
+          <input type="file" name="file" accept="image/*" required />
+          <button type="submit" style="background:#eb0983 !important;">Predict</button>
+        </form>
+
+        <form action="/generate" method="post">
+          <button type="submit" style="background:#eb0983 !important;">Generate Cat/Dog Image (OpenAI)</button>
+        </form>
+
+        {% if generated_hint %}
+        <div class="notice success">{{ generated_hint }}</div>
+        {% endif %}
+
+        {% if generated_filename %}
+        <div class="generated-block">
+          <img class="generated-image" src="/generated/{{ generated_filename }}" alt="Generated image" />
+          <form action="/predict-generated" method="post">
+            <input type="hidden" name="generated_filename" value="{{ generated_filename }}" />
+            <button type="submit" style="background:#eb0983 !important;">Classify Generated Image</button>
+          </form>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="notice error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+        <div class="notice success">
+          <p><strong>File:</strong> {{ result.filename }}</p>
+          <p><strong>Prediction:</strong> {{ result.label | upper }} ({{ result.confidence }})</p>
+          <p><strong>Cat score:</strong> {{ result.cat_score }}</p>
+          <p><strong>Dog score:</strong> {{ result.dog_score }}</p>
+        </div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+:root {
+  --bg-a: #f4efe6;
+  --bg-b: #dbe7f4;
+  --card: #fffdf8;
+  --ink: #1b2a3a;
+  --accent: #eb0983;
+  --muted: #5d6a75;
+  --error: #a12020;
+  --error-bg: #fde9e9;
+  --success: #1e5c30;
+  --success-bg: #e8f6ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
+}
+
+.container {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+}
+
+.card {
+  width: min(560px, 100%);
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(27, 42, 58, 0.15);
+  padding: 1.5rem;
+}
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+  font-size: 1.7rem;
+}
+
+.subtitle {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+input[type="file"] {
+  flex: 1 1 280px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent) !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent) !important;
+  filter: brightness(0.95);
+}
+
+.notice {
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  margin-top: 0.8rem;
+}
+
+.notice.error {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.notice.success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.generated-block {
+  margin-top: 1rem;
+}
+
+.generated-image {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 12px;
+  border: 1px solid #e0d8d8;
+  display: block;
+  margin-bottom: 0.75rem;
+}
