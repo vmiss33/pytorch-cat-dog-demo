@@ -28,3 +28,5 @@ outputs/
 
 # If you want to keep generated artifacts tracked later,
 # remove these lines and commit selected files intentionally.
+
+PetImages/
