@@ -29,6 +29,9 @@ This project trains a `resnet18` model to classify images as `cat` or `dog`, the
 ## 2. Dataset
 
 Source: Microsoft Cats vs Dogs (`PetImages` folder with `Cat/` and `Dog/`).
+Download link: https://www.microsoft.com/en-us/download/details.aspx?id=54765
+
+`PetImages/` is intentionally not included in this repo. Download it yourself, then place it in the project root.
 
 After download/unzip, place it in repo root:
 
